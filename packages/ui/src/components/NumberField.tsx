@@ -2,6 +2,7 @@ import { useId } from "react";
 import { Button } from "./Button.js";
 import { Input } from "./Input.js";
 import { cn } from "../lib/cn.js";
+import { controlLabelClass, type ControlSize } from "../lib/controlSize.js";
 
 export type NumberFieldProps = {
   value: number;
@@ -11,6 +12,7 @@ export type NumberFieldProps = {
   max?: number;
   step?: number;
   disabled?: boolean;
+  size?: ControlSize;
   className?: string;
 };
 
@@ -29,31 +31,33 @@ export function NumberField({
   max,
   step = 1,
   disabled = false,
+  size = "md",
   className,
 }: NumberFieldProps) {
   const id = useId();
   const update = (next: number) => onValueChange(clamp(next, min, max));
 
   return (
-    <div className={cn("grid gap-2", className)}>
+    <div className={cn("grid", size === "sm" ? "gap-1" : "gap-2", className)}>
       <label
         htmlFor={id}
-        className="font-sans text-caption font-medium uppercase tracking-caption"
+        className={cn("font-sans font-medium", controlLabelClass[size])}
       >
         {label}
       </label>
       <div className="flex items-stretch">
         <Button
           variant="outline"
+          size={size}
           aria-label={`Decrease ${label}`}
           disabled={disabled || (min != null && value <= min)}
-          className="px-3"
           onClick={() => update(value - step)}
         >
           −
         </Button>
         <Input
           id={id}
+          size={size}
           type="number"
           value={value}
           min={min}
@@ -68,9 +72,9 @@ export function NumberField({
         />
         <Button
           variant="outline"
+          size={size}
           aria-label={`Increase ${label}`}
           disabled={disabled || (max != null && value >= max)}
-          className="px-3"
           onClick={() => update(value + step)}
         >
           +

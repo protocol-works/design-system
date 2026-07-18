@@ -1,5 +1,10 @@
 import { useId } from "react";
 import { cn } from "../lib/cn.js";
+import {
+  controlHeightClass,
+  controlLabelClass,
+  type ControlSize,
+} from "../lib/controlSize.js";
 
 export type SliderProps = {
   value: number;
@@ -10,6 +15,7 @@ export type SliderProps = {
   step?: number;
   disabled?: boolean;
   showValue?: boolean;
+  size?: ControlSize;
   className?: string;
 };
 
@@ -22,21 +28,30 @@ export function Slider({
   step = 1,
   disabled = false,
   showValue = true,
+  size = "md",
   className,
 }: SliderProps) {
   const id = useId();
 
   return (
-    <div className={cn("grid gap-2", className)}>
+    <div className={cn("grid", size === "sm" ? "gap-1" : "gap-2", className)}>
       <div className="flex items-baseline justify-between gap-3">
         <label
           htmlFor={id}
-          className="font-sans text-caption font-medium uppercase tracking-caption"
+          className={cn("font-sans font-medium", controlLabelClass[size])}
         >
           {label}
         </label>
         {showValue ? (
-          <output className="font-mono text-signal">{value}</output>
+          <output
+            htmlFor={id}
+            className={cn(
+              "font-mono",
+              size === "sm" ? "text-caption" : "text-signal",
+            )}
+          >
+            {value}
+          </output>
         ) : null}
       </div>
       <input
@@ -48,7 +63,10 @@ export function Slider({
         step={step}
         disabled={disabled}
         onChange={(event) => onValueChange(event.currentTarget.valueAsNumber)}
-        className="min-h-hit-target w-full cursor-pointer accent-accent disabled:cursor-not-allowed disabled:opacity-[var(--pw-opacity-disabled)]"
+        className={cn(
+          "w-full cursor-pointer accent-accent disabled:cursor-not-allowed disabled:opacity-[var(--pw-opacity-disabled)]",
+          controlHeightClass[size],
+        )}
       />
     </div>
   );

@@ -1,5 +1,10 @@
 import type { ElementType, ReactNode } from "react";
 import { cn } from "../lib/cn.js";
+import {
+  controlHeightClass,
+  controlLabelClass,
+  type ControlSize,
+} from "../lib/controlSize.js";
 import type { PolymorphicProps } from "../lib/polymorphic.js";
 import type { Surface } from "../lib/surface.js";
 
@@ -8,6 +13,7 @@ export type ButtonVariant = "primary" | "outline" | "ghost";
 export type ButtonProps = {
   variant?: ButtonVariant;
   surface?: Surface;
+  size?: ControlSize;
   className?: string;
   children: ReactNode;
 };
@@ -47,10 +53,44 @@ const variantClass: Record<Surface, Record<ButtonVariant, string>> = {
   },
 };
 
+type ButtonClassNameOptions = {
+  variant: ButtonVariant;
+  surface: Surface;
+  size: ControlSize;
+  iconOnly?: boolean;
+  className?: string;
+};
+
+export function buttonClassNames({
+  variant,
+  surface,
+  size,
+  iconOnly = false,
+  className,
+}: ButtonClassNameOptions) {
+  return cn(
+    "inline-flex items-center justify-center gap-2 font-sans font-medium outline-none transition-colors duration-quick ease-edit motion-reduce:transition-none",
+    "focus-visible:[outline-color:var(--pw-focus-color)] focus-visible:[outline-offset:var(--pw-focus-offset)] focus-visible:[outline-style:solid] focus-visible:[outline-width:var(--pw-focus-width)]",
+    "disabled:cursor-not-allowed disabled:opacity-[var(--pw-opacity-disabled)]",
+    controlHeightClass[size],
+    controlLabelClass[size],
+    iconOnly
+      ? size === "sm"
+        ? "w-control-compact shrink-0"
+        : "w-control-default shrink-0"
+      : size === "sm"
+        ? "px-3"
+        : "px-5",
+    variantClass[surface][variant],
+    className,
+  );
+}
+
 export function Button<T extends ElementType = "button">({
   as,
   variant = "outline",
   surface = "light",
+  size = "md",
   className,
   children,
   ...rest
@@ -64,18 +104,12 @@ export function Button<T extends ElementType = "button">({
   return (
     <Tag
       {...tagSpecificProps}
-      className={cn(
-        "inline-flex items-center justify-center gap-2 px-5 font-sans text-caption font-medium uppercase tracking-caption outline-none transition-colors",
-        "focus-visible:[outline-color:var(--pw-focus-color)] focus-visible:[outline-offset:var(--pw-focus-offset)] focus-visible:[outline-style:solid] focus-visible:[outline-width:var(--pw-focus-width)]",
-        "disabled:cursor-not-allowed disabled:opacity-[var(--pw-opacity-disabled)]",
-        variantClass[surface][variant],
+      className={buttonClassNames({
+        variant,
+        surface,
+        size,
         className,
-      )}
-      style={{
-        minHeight: "var(--pw-hit-target-min)",
-        transitionDuration: "var(--pw-duration-quick)",
-        transitionTimingFunction: "var(--pw-ease-edit)",
-      }}
+      })}
       {...rest}
     >
       {children}

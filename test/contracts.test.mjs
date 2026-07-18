@@ -60,6 +60,8 @@ test("generates the public Tailwind utility vocabulary", async () => {
     "duration-quick",
     "ease-edit",
     "size-hit-target",
+    "size-control-compact",
+    "size-control-default",
     "size-icon-sm",
     "aspect-hero",
   ]);
@@ -77,6 +79,8 @@ test("generates the public Tailwind utility vocabulary", async () => {
     "duration-quick",
     "ease-edit",
     "size-hit-target",
+    "size-control-compact",
+    "size-control-default",
     "size-icon-sm",
     "aspect-hero",
   ]) {

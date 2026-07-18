@@ -98,6 +98,8 @@
   --spacing-page-wide: var(--pw-inset-page-wide);
   --spacing-panel: var(--pw-panel-padding);
   --spacing-hit-target: var(--pw-hit-target-min);
+  --spacing-control-compact: var(--pw-control-sm);
+  --spacing-control-default: var(--pw-control-md);
   --spacing-icon-sm: var(--pw-icon-sm);
   --spacing-icon-md: var(--pw-icon-md);
   --spacing-icon-lg: var(--pw-icon-lg);

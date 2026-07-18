@@ -25,6 +25,8 @@ test("Tailwind discovers utilities used by the installed component package", () 
     assert.match(output, /\.font-display/);
     assert.match(output, /\.border-state-error/);
     assert.match(output, /\.text-caption/);
+    assert.match(output, /\.min-h-control-compact/);
+    assert.match(output, /\.w-control-compact/);
     assert.match(output, /var\(--pw-width-narrow\)/);
   } finally {
     rmSync(outputDirectory, { force: true, recursive: true });
