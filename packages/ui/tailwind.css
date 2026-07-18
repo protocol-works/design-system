@@ -1,0 +1,77 @@
+@source "./dist";
+
+.pw-surface-light {
+  --pw-color-background: var(--pw-palette-paper);
+  --pw-color-foreground: var(--pw-palette-ink);
+  --pw-color-foreground-muted: color-mix(
+    in srgb,
+    var(--pw-palette-ink) 65%,
+    transparent
+  );
+  --pw-color-foreground-subtle: color-mix(
+    in srgb,
+    var(--pw-palette-ink) 35%,
+    transparent
+  );
+  --pw-color-rule: color-mix(in srgb, var(--pw-palette-ink) 10%, transparent);
+  --pw-color-accent: var(--pw-palette-oxblood);
+  background: var(--pw-color-background);
+  color: var(--pw-color-foreground);
+}
+
+.pw-surface-dark {
+  --pw-color-background: var(--pw-surface-dark-background);
+  --pw-color-foreground: var(--pw-surface-dark-foreground);
+  --pw-color-foreground-muted: color-mix(
+    in srgb,
+    var(--pw-surface-dark-foreground) 65%,
+    transparent
+  );
+  --pw-color-foreground-subtle: color-mix(
+    in srgb,
+    var(--pw-surface-dark-foreground) 35%,
+    transparent
+  );
+  --pw-color-rule: var(--pw-surface-dark-rule);
+  --pw-color-accent: var(--pw-surface-dark-accent);
+  background: var(--pw-color-background);
+  color: var(--pw-color-foreground);
+}
+
+.pw-surface-accent {
+  --pw-color-background: var(--pw-surface-accent-background);
+  --pw-color-foreground: var(--pw-surface-accent-foreground);
+  --pw-color-foreground-muted: color-mix(
+    in srgb,
+    var(--pw-surface-accent-foreground) 65%,
+    transparent
+  );
+  --pw-color-foreground-subtle: color-mix(
+    in srgb,
+    var(--pw-surface-accent-foreground) 35%,
+    transparent
+  );
+  --pw-color-rule: var(--pw-surface-accent-rule);
+  --pw-color-accent: var(--pw-surface-accent-accent);
+  background: var(--pw-color-background);
+  color: var(--pw-color-foreground);
+}
+
+.pw-surface-signal {
+  --pw-color-background: var(--pw-surface-signal-background);
+  --pw-color-foreground: var(--pw-surface-signal-foreground);
+  --pw-color-foreground-muted: color-mix(
+    in srgb,
+    var(--pw-surface-signal-foreground) 65%,
+    transparent
+  );
+  --pw-color-foreground-subtle: color-mix(
+    in srgb,
+    var(--pw-surface-signal-foreground) 35%,
+    transparent
+  );
+  --pw-color-rule: var(--pw-surface-signal-rule);
+  --pw-color-accent: var(--pw-surface-signal-accent);
+  background: var(--pw-color-background);
+  color: var(--pw-color-foreground);
+}

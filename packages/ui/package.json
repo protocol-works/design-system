@@ -1,0 +1,149 @@
+{
+  "name": "@protocol-works/ui",
+  "version": "0.1.0",
+  "description": "Portable React primitives for [protocol]works products.",
+  "type": "module",
+  "sideEffects": [
+    "./tailwind.css"
+  ],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "tailwind.css"
+  ],
+  "exports": {
+    "./body": {
+      "types": "./dist/components/typography/Body.d.ts",
+      "import": "./dist/components/typography/Body.js"
+    },
+    "./button": {
+      "types": "./dist/components/Button.d.ts",
+      "import": "./dist/components/Button.js"
+    },
+    "./caption": {
+      "types": "./dist/components/typography/Caption.d.ts",
+      "import": "./dist/components/typography/Caption.js"
+    },
+    "./card": {
+      "types": "./dist/components/Card.d.ts",
+      "import": "./dist/components/Card.js"
+    },
+    "./cluster": {
+      "types": "./dist/components/Cluster.d.ts",
+      "import": "./dist/components/Cluster.js"
+    },
+    "./code": {
+      "types": "./dist/components/typography/Code.d.ts",
+      "import": "./dist/components/typography/Code.js"
+    },
+    "./display": {
+      "types": "./dist/components/typography/Display.d.ts",
+      "import": "./dist/components/typography/Display.js"
+    },
+    "./divider": {
+      "types": "./dist/components/Divider.d.ts",
+      "import": "./dist/components/Divider.js"
+    },
+    "./field": {
+      "types": "./dist/components/Field.d.ts",
+      "import": "./dist/components/Field.js"
+    },
+    "./grid": {
+      "types": "./dist/components/Grid.d.ts",
+      "import": "./dist/components/Grid.js"
+    },
+    "./heading": {
+      "types": "./dist/components/typography/Heading.d.ts",
+      "import": "./dist/components/typography/Heading.js"
+    },
+    "./input": {
+      "types": "./dist/components/Input.d.ts",
+      "import": "./dist/components/Input.js"
+    },
+    "./lead": {
+      "types": "./dist/components/typography/Lead.d.ts",
+      "import": "./dist/components/typography/Lead.js"
+    },
+    "./list": {
+      "types": "./dist/components/List.d.ts",
+      "import": "./dist/components/List.js"
+    },
+    "./note": {
+      "types": "./dist/components/Note.d.ts",
+      "import": "./dist/components/Note.js"
+    },
+    "./quote": {
+      "types": "./dist/components/Quote.d.ts",
+      "import": "./dist/components/Quote.js"
+    },
+    "./section": {
+      "types": "./dist/components/Section.d.ts",
+      "import": "./dist/components/Section.js"
+    },
+    "./signal": {
+      "types": "./dist/components/typography/Signal.d.ts",
+      "import": "./dist/components/typography/Signal.js"
+    },
+    "./skip-link": {
+      "types": "./dist/components/SkipLink.d.ts",
+      "import": "./dist/components/SkipLink.js"
+    },
+    "./spinner": {
+      "types": "./dist/components/Spinner.d.ts",
+      "import": "./dist/components/Spinner.js"
+    },
+    "./stack": {
+      "types": "./dist/components/Stack.d.ts",
+      "import": "./dist/components/Stack.js"
+    },
+    "./status": {
+      "types": "./dist/components/Status.d.ts",
+      "import": "./dist/components/Status.js"
+    },
+    "./surface": {
+      "types": "./dist/components/Surface.d.ts",
+      "import": "./dist/components/Surface.js"
+    },
+    "./tag": {
+      "types": "./dist/components/Tag.d.ts",
+      "import": "./dist/components/Tag.js"
+    },
+    "./textarea": {
+      "types": "./dist/components/Textarea.d.ts",
+      "import": "./dist/components/Textarea.js"
+    },
+    "./visually-hidden": {
+      "types": "./dist/components/VisuallyHidden.d.ts",
+      "import": "./dist/components/VisuallyHidden.js"
+    },
+    "./tailwind.css": "./tailwind.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run test"
+  },
+  "peerDependencies": {
+    "@protocol-works/design-tokens": ">=0.1.0 <1",
+    "react": ">=19 <20",
+    "react-dom": ">=19 <20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/protocol-works/design-system.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/protocol-works/design-system/issues"
+  },
+  "homepage": "https://github.com/protocol-works/design-system/tree/main/packages/ui#readme",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
