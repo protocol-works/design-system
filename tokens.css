@@ -1,0 +1,162 @@
+:root {
+  color-scheme: light;
+
+  /* Brand palette */
+  --pw-palette-paper: #fafaf5;
+  --pw-palette-bone: #e8e1cc;
+  --pw-palette-fog: #aba9a0;
+  --pw-palette-bronze: #b59b66;
+  --pw-palette-ochre: #b78a48;
+  --pw-palette-clay: #a86149;
+  --pw-palette-mauve: #8a6979;
+  --pw-palette-oxblood: #8b3838;
+  --pw-palette-sage: #6b7d62;
+  --pw-palette-teal: #457a79;
+  --pw-palette-slate: #4a5561;
+  --pw-palette-shadow: #45413b;
+  --pw-palette-umber: #5d4231;
+  --pw-palette-ink: #1a1814;
+  --pw-palette-night: #0e0c0a;
+  --pw-palette-cream: #f1ece1;
+
+  /* Typography */
+  --pw-font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --pw-font-sans:
+    "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --pw-font-mono:
+    "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --pw-text-display: clamp(3rem, 4vw + 2rem, 6rem);
+  --pw-text-display-sm: clamp(2.5rem, 2vw + 1.75rem, 4rem);
+  --pw-text-h1: clamp(2rem, 1vw + 1.5rem, 2.5rem);
+  --pw-text-h2: clamp(1.5rem, 0.5vw + 1.25rem, 1.75rem);
+  --pw-text-h3: 1.25rem;
+  --pw-text-lead: clamp(1.125rem, 0.25vw + 1rem, 1.25rem);
+  --pw-text-body: 1rem;
+  --pw-text-caption: 0.75rem;
+  --pw-text-caption-sm: 0.5rem;
+  --pw-text-signal: 0.8125rem;
+
+  --pw-leading-display: 1.05;
+  --pw-leading-display-sm: 1.1;
+  --pw-leading-h1: 1.2;
+  --pw-leading-h2: 1.25;
+  --pw-leading-h3: 1.3;
+  --pw-leading-lead: 1.55;
+  --pw-leading-body: 1.65;
+  --pw-leading-caption: 1.4;
+  --pw-leading-signal: 1.5;
+
+  --pw-tracking-display: -0.005em;
+  --pw-tracking-h1: -0.01em;
+  --pw-tracking-h2: -0.005em;
+  --pw-tracking-caption: 0.22em;
+
+  /* Motion */
+  --pw-ease-edit: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --pw-ease-cut: linear;
+  --pw-duration-quick: 150ms;
+  --pw-duration-medium: 280ms;
+  --pw-duration-slow: 480ms;
+
+  /* Spacing and layout */
+  --pw-space-inline: 0.5rem;
+  --pw-space-block: 2rem;
+  --pw-space-section: 5rem;
+  --pw-width-narrow: 40ch;
+  --pw-width-prose: 60ch;
+  --pw-width-wide: 80ch;
+  --pw-width-content: 64rem;
+  --pw-width-page: 72rem;
+  --pw-inset-page: 1.5rem;
+  --pw-inset-page-wide: 2.5rem;
+  --pw-panel-padding: 2rem;
+
+  /* Geometry and elevation */
+  --pw-border-hairline: 1px;
+  --pw-border-thick: 2px;
+  --pw-radius-none: 0;
+  --pw-radius-tight: 2px;
+  --pw-radius-soft: 6px;
+  --pw-shadow-soft: 0 1px 2px rgb(26 24 20 / 0.05);
+  --pw-shadow-edit: 0 8px 24px rgb(26 24 20 / 0.08);
+  --pw-shadow-overlay: 0 16px 48px rgb(26 24 20 / 0.12);
+
+  /* Interaction and sizing */
+  --pw-hit-target-min: 2.75rem;
+  --pw-focus-width: 2px;
+  --pw-focus-offset: 2px;
+  --pw-opacity-disabled: 0.4;
+  --pw-opacity-subtle: 0.6;
+  --pw-opacity-prominent: 0.85;
+  --pw-icon-sm: 1rem;
+  --pw-icon-md: 1.25rem;
+  --pw-icon-lg: 1.5rem;
+  --pw-icon-xl: 2rem;
+
+  /* Aspect ratios */
+  --pw-aspect-square: 1 / 1;
+  --pw-aspect-portrait: 4 / 5;
+  --pw-aspect-landscape: 16 / 9;
+  --pw-aspect-hero: 3 / 2;
+  --pw-aspect-wide: 21 / 9;
+
+  /* Layering */
+  --pw-z-base: 0;
+  --pw-z-raised: 10;
+  --pw-z-overlay: 100;
+  --pw-z-modal: 1000;
+  --pw-z-toast: 10000;
+
+  /* Named brand surfaces */
+  --pw-surface-dark-background: var(--pw-palette-night);
+  --pw-surface-dark-foreground: var(--pw-palette-cream);
+  --pw-surface-dark-accent: #c06a6a;
+  --pw-surface-dark-rule: rgb(241 236 225 / 0.12);
+  --pw-surface-accent-background: var(--pw-palette-oxblood);
+  --pw-surface-accent-foreground: var(--pw-palette-paper);
+  --pw-surface-accent-accent: var(--pw-palette-bronze);
+  --pw-surface-accent-rule: rgb(250 250 245 / 0.12);
+  --pw-surface-signal-background: var(--pw-palette-bronze);
+  --pw-surface-signal-foreground: var(--pw-palette-ink);
+  --pw-surface-signal-accent: var(--pw-palette-oxblood);
+  --pw-surface-signal-rule: rgb(26 24 20 / 0.14);
+}
+
+:root,
+:root[data-theme="light"] {
+  --pw-color-background: var(--pw-palette-paper);
+  --pw-color-foreground: var(--pw-palette-ink);
+  --pw-color-foreground-muted: rgb(26 24 20 / 0.65);
+  --pw-color-foreground-subtle: rgb(26 24 20 / 0.35);
+  --pw-color-rule: rgb(26 24 20 / 0.1);
+  --pw-color-accent: var(--pw-palette-oxblood);
+  --pw-color-signal: var(--pw-palette-bronze);
+  --pw-color-success: #3d5a3d;
+  --pw-color-warning: #8b5e1c;
+  --pw-color-error: #a04040;
+  --pw-color-info: var(--pw-color-foreground-muted);
+  --pw-color-selection: rgb(139 56 56 / 0.4);
+  --pw-focus-color: var(--pw-color-accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pw-color-background: var(--pw-palette-night);
+  --pw-color-foreground: var(--pw-palette-cream);
+  --pw-color-foreground-muted: rgb(241 236 225 / 0.62);
+  --pw-color-foreground-subtle: rgb(241 236 225 / 0.32);
+  --pw-color-rule: rgb(241 236 225 / 0.12);
+  --pw-color-accent: #c06a6a;
+  --pw-color-signal: #c4a878;
+  --pw-color-success: #6f9468;
+  --pw-color-warning: #c79a52;
+  --pw-color-error: #cc6a6a;
+  --pw-color-info: var(--pw-color-foreground-muted);
+  --pw-color-selection: rgb(192 106 106 / 0.45);
+  --pw-focus-color: var(--pw-color-accent);
+  --pw-shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4);
+  --pw-shadow-edit: 0 8px 24px rgb(0 0 0 / 0.45);
+  --pw-shadow-overlay: 0 16px 48px rgb(0 0 0 / 0.55);
+}

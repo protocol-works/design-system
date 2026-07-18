@@ -1,0 +1,51 @@
+{
+  "name": "@protocol-works/design-tokens",
+  "version": "0.1.0",
+  "description": "Shared [protocol]works brand, theme, typography, motion, and geometry tokens.",
+  "type": "module",
+  "style": "./index.css",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "index.css",
+    "fonts.css",
+    "tokens.css",
+    "tailwind.css",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./index.css",
+    "./fonts.css": "./fonts.css",
+    "./tokens.css": "./tokens.css",
+    "./tailwind.css": "./tailwind.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test",
+    "check": "npm run format:check && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/protocol-works/design-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/protocol-works/design-system/issues"
+  },
+  "homepage": "https://github.com/protocol-works/design-system#readme",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.2.8",
+    "@fontsource/dm-mono": "5.2.7",
+    "@fontsource/dm-serif-display": "5.2.8"
+  },
+  "devDependencies": {
+    "prettier": "3.8.3",
+    "tailwindcss": "4.2.2"
+  }
+}
