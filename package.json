@@ -8,6 +8,7 @@
     "**/*.css"
   ],
   "files": [
+    "LICENSE",
     "index.css",
     "fonts.css",
     "tokens.css",
@@ -35,7 +36,7 @@
     "url": "https://github.com/protocol-works/design-system/issues"
   },
   "homepage": "https://github.com/protocol-works/design-system#readme",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=20"
   },

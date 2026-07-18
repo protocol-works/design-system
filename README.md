@@ -9,9 +9,7 @@ its application-specific semantic roles, component APIs, and runtime theme persi
 
 ## Status
 
-`0.x` foundation. The package is ready for local consumption and validation. First publication
-will follow creation of the `protocol-works` npm organization and selection of the repository and
-package license.
+`0.x` foundation. Published publicly as `@protocol-works/design-tokens`.
 
 ## Install
 
@@ -57,6 +55,10 @@ and `ease-edit`.
 DM Sans, DM Mono, and DM Serif Display are delivered through Fontsource packages and are bundled
 by consuming applications for offline runtime use. The font packages are licensed under the SIL
 Open Font License 1.1.
+
+## License
+
+MIT. See [`LICENSE`](./LICENSE).
 
 ## Development
 
