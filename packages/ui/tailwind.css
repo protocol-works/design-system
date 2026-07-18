@@ -1,4 +1,5 @@
 @source "./dist";
+@source inline("min-h-control-compact min-h-control-default min-w-control-compact min-w-control-default w-control-compact w-control-default");
 
 .pw-surface-light {
   --pw-color-background: var(--pw-palette-paper);

@@ -31,6 +31,7 @@ Every component has a direct subpath export:
 ```tsx
 import { Button } from "@protocol-works/ui/button";
 import { Field } from "@protocol-works/ui/field";
+import { IconButton } from "@protocol-works/ui/icon-button";
 import { Input } from "@protocol-works/ui/input";
 import { Heading } from "@protocol-works/ui/heading";
 ```
@@ -42,6 +43,7 @@ There is intentionally no root JavaScript barrel.
 ### Actions and forms
 
 - `button` — primary, outline, and ghost actions across light, dark, accent, and signal surfaces
+- `icon-button` — labelled square icon action built from the same variants
 - `checkbox`
 - `field` — accessible label, helper, required, and error wiring
 - `input`
@@ -50,6 +52,10 @@ There is intentionally no root JavaScript barrel.
 - `slider`
 - `switch`
 - `textarea`
+
+Controls default to the `md` size and accept `size="sm"` for compact desktop application
+surfaces. The compact size is still keyboard accessible and keeps the shared focus treatment;
+product-specific instrument controls smaller than that remain local to the product.
 
 ### Layout and surfaces
 
@@ -65,9 +71,27 @@ There is intentionally no root JavaScript barrel.
 
 ### Overlays
 
-- `modal` — focus-trapped dialog with focus restoration and inert background handling
-- `popover`
+- `modal` — Radix-backed focus trap, focus restoration, inert background, and configurable
+  presentation slots
+- `popover` — compound Radix API with as-child triggers and collision-aware positioning
 - `tooltip` — accessible Radix tooltip with optional shortcut presentation
+
+```tsx
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@protocol-works/ui/popover";
+
+<Popover>
+  <PopoverTrigger asChild>
+    <button type="button">Details</button>
+  </PopoverTrigger>
+  <PopoverContent aria-label="Details" side="bottom" align="start">
+    Content
+  </PopoverContent>
+</Popover>;
+```
 
 ### Content and feedback
 

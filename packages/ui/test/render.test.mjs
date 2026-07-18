@@ -17,12 +17,17 @@ import { Divider } from "../dist/components/Divider.js";
 import { EmptyState } from "../dist/components/EmptyState.js";
 import { Field } from "../dist/components/Field.js";
 import { Grid } from "../dist/components/Grid.js";
+import { IconButton } from "../dist/components/IconButton.js";
 import { Input } from "../dist/components/Input.js";
 import { List, ListItem } from "../dist/components/List.js";
 import { Modal } from "../dist/components/Modal.js";
 import { Note } from "../dist/components/Note.js";
 import { NumberField } from "../dist/components/NumberField.js";
-import { Popover } from "../dist/components/Popover.js";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "../dist/components/Popover.js";
 import { Quote } from "../dist/components/Quote.js";
 import { Section } from "../dist/components/Section.js";
 import { SectionHeader } from "../dist/components/SectionHeader.js";
@@ -64,6 +69,12 @@ function gallery(theme) {
           h(Button, { variant: "primary" }, "Primary"),
           h(Button, { variant: "outline" }, "Outline"),
           h(Button, { variant: "ghost" }, "Ghost"),
+          h(Button, { variant: "outline", size: "sm" }, "Compact"),
+          h(
+            IconButton,
+            { "aria-label": "Close", size: "sm" },
+            h("span", { "aria-hidden": true }, "×"),
+          ),
         ),
         h(SectionHeader, {
           title: "Controls",
@@ -77,25 +88,42 @@ function gallery(theme) {
         ),
         h(
           Field,
-          { label: "Name", helper: "Public label", required: true },
-          h(Input, { defaultValue: "Rabbithole" }),
+          {
+            label: "Name",
+            helper: "Public label",
+            required: true,
+            size: "sm",
+          },
+          h(Input, {
+            defaultValue: "Rabbithole",
+            size: "sm",
+            "aria-describedby": "existing-description",
+          }),
         ),
-        h(Textarea, { defaultValue: "Description" }),
-        h(Checkbox, { label: "Enabled", defaultChecked: true }),
+        h(Textarea, { defaultValue: "Description", size: "sm" }),
+        h(Checkbox, {
+          label: "Enabled",
+          description: "Available to both products",
+          defaultChecked: true,
+          size: "sm",
+        }),
         h(Switch, {
           label: "Listening",
           checked: true,
           onCheckedChange: noop,
+          size: "sm",
         }),
         h(Slider, {
           label: "Volume",
           value: 50,
           onValueChange: noop,
+          size: "sm",
         }),
         h(NumberField, {
           label: "Agents",
           value: 2,
           onValueChange: noop,
+          size: "sm",
         }),
         h(SegmentedControl, {
           label: "View",
@@ -105,6 +133,7 @@ function gallery(theme) {
             { value: "two", label: "Two" },
           ],
           onValueChange: noop,
+          size: "sm",
         }),
         h(Divider, null),
         h(List, null, h(ListItem, null, "One"), h(ListItem, null, "Two")),
@@ -133,7 +162,16 @@ function gallery(theme) {
             h("button", null, "Run"),
           ),
         ),
-        h(Popover, { label: "Details", trigger: "Details" }, "Content"),
+        h(
+          Popover,
+          null,
+          h(
+            PopoverTrigger,
+            { asChild: true },
+            h("button", { type: "button" }, "Details"),
+          ),
+          h(PopoverContent, { "aria-label": "Details" }, "Content"),
+        ),
         h(
           Modal,
           { open: false, onClose: noop, title: "Hidden modal" },

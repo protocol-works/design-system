@@ -22,6 +22,7 @@ const componentSubpaths = [
   "field",
   "grid",
   "heading",
+  "icon-button",
   "input",
   "lead",
   "list",

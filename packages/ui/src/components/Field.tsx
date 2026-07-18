@@ -6,10 +6,12 @@ import {
   type ReactNode,
 } from "react";
 import { cn } from "../lib/cn.js";
+import { controlLabelClass, type ControlSize } from "../lib/controlSize.js";
 
 export type FieldControlProps = {
   id?: string;
   "aria-describedby"?: string;
+  "aria-invalid"?: boolean | "false" | "true" | "grammar" | "spelling";
   invalid?: boolean;
 };
 
@@ -18,6 +20,7 @@ export type FieldProps = {
   helper?: ReactNode;
   error?: ReactNode;
   required?: boolean;
+  size?: ControlSize;
   className?: string;
   children: ReactElement<FieldControlProps>;
 };
@@ -27,6 +30,7 @@ export function Field({
   helper,
   error,
   required = false,
+  size = "md",
   className,
   children,
 }: FieldProps) {
@@ -35,21 +39,38 @@ export function Field({
   const helperId = helper ? `${reactId}-helper` : undefined;
   const errorId = error ? `${reactId}-error` : undefined;
   const describedBy =
-    [errorId, helperId].filter(Boolean).join(" ") || undefined;
+    [children.props["aria-describedby"], errorId, helperId]
+      .filter(Boolean)
+      .join(" ") || undefined;
+  const invalid =
+    Boolean(error) ||
+    children.props.invalid ||
+    children.props["aria-invalid"] === true ||
+    children.props["aria-invalid"] === "true";
 
   const enhancedChild = isValidElement<FieldControlProps>(children)
     ? cloneElement(children, {
         id: inputId,
         "aria-describedby": describedBy,
-        invalid: Boolean(error) || children.props.invalid,
+        "aria-invalid": invalid || children.props["aria-invalid"] || undefined,
+        invalid,
       })
     : children;
 
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
+    <div
+      className={cn(
+        "flex flex-col",
+        size === "sm" ? "gap-1" : "gap-2",
+        className,
+      )}
+    >
       <label
         htmlFor={inputId}
-        className="flex items-center gap-1 font-sans text-caption font-medium uppercase tracking-caption"
+        className={cn(
+          "flex items-center gap-1 font-sans font-medium",
+          controlLabelClass[size],
+        )}
       >
         <span>{label}</span>
         {required ? (
@@ -62,7 +83,10 @@ export function Field({
       {helper && !error ? (
         <p
           id={helperId}
-          className="font-sans text-caption font-medium uppercase tracking-caption opacity-[var(--pw-opacity-subtle)]"
+          className={cn(
+            "font-sans font-medium opacity-[var(--pw-opacity-subtle)]",
+            controlLabelClass[size],
+          )}
         >
           {helper}
         </p>
@@ -70,7 +94,10 @@ export function Field({
       {error ? (
         <p
           id={errorId}
-          className="font-sans text-caption font-medium uppercase tracking-caption text-state-error"
+          className={cn(
+            "font-sans font-medium text-state-error",
+            controlLabelClass[size],
+          )}
         >
           {error}
         </p>

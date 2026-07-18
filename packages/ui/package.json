@@ -1,6 +1,6 @@
 {
   "name": "@protocol-works/ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Portable React primitives for [protocol]works products.",
   "type": "module",
   "sideEffects": [
@@ -64,6 +64,10 @@
     "./heading": {
       "types": "./dist/components/typography/Heading.d.ts",
       "import": "./dist/components/typography/Heading.js"
+    },
+    "./icon-button": {
+      "types": "./dist/components/IconButton.d.ts",
+      "import": "./dist/components/IconButton.js"
     },
     "./input": {
       "types": "./dist/components/Input.d.ts",
@@ -166,7 +170,7 @@
     "prepack": "npm run test"
   },
   "peerDependencies": {
-    "@protocol-works/design-tokens": ">=0.1.0 <1",
+    "@protocol-works/design-tokens": ">=0.2.0 <1",
     "react": ">=19 <20",
     "react-dom": ">=19 <20"
   },
@@ -187,6 +191,11 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.19",
+    "@radix-ui/react-popover": "^1.1.19",
     "@radix-ui/react-tooltip": "1.2.8"
+  },
+  "devDependencies": {
+    "@protocol-works/design-tokens": "file:../.."
   }
 }

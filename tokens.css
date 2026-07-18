@@ -85,6 +85,8 @@
 
   /* Interaction and sizing */
   --pw-hit-target-min: 2.75rem;
+  --pw-control-sm: 2rem;
+  --pw-control-md: var(--pw-hit-target-min);
   --pw-focus-width: 2px;
   --pw-focus-offset: 2px;
   --pw-opacity-disabled: 0.4;

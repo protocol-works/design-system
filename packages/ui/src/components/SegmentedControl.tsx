@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
 import { cn } from "../lib/cn.js";
+import {
+  controlHeightClass,
+  controlLabelClass,
+  type ControlSize,
+} from "../lib/controlSize.js";
 
 export type SegmentedControlOption<T extends string> = {
   value: T;
@@ -12,6 +17,7 @@ export type SegmentedControlProps<T extends string> = {
   options: SegmentedControlOption<T>[];
   onValueChange: (value: T) => void;
   label: string;
+  size?: ControlSize;
   className?: string;
 };
 
@@ -20,6 +26,7 @@ export function SegmentedControl<T extends string>({
   options,
   onValueChange,
   label,
+  size = "md",
   className,
 }: SegmentedControlProps<T>) {
   return (
@@ -42,8 +49,10 @@ export function SegmentedControl<T extends string>({
             disabled={option.disabled}
             onClick={() => onValueChange(option.value)}
             className={cn(
-              "min-h-hit-target px-3 font-sans text-caption font-medium uppercase tracking-caption outline-none transition-colors duration-quick ease-edit",
+              "px-3 font-sans font-medium outline-none transition-colors duration-quick ease-edit motion-reduce:transition-none",
               "focus-visible:[outline-color:var(--pw-focus-color)] focus-visible:[outline-offset:var(--pw-focus-offset)] focus-visible:[outline-style:solid] focus-visible:[outline-width:var(--pw-focus-width)]",
+              controlHeightClass[size],
+              controlLabelClass[size],
               selected
                 ? "bg-foreground text-background"
                 : "text-foreground-muted hover:bg-foreground/5 hover:text-foreground",
