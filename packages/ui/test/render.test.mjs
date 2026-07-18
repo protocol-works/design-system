@@ -11,25 +11,36 @@ import { Lead } from "../dist/components/typography/Lead.js";
 import { Signal } from "../dist/components/typography/Signal.js";
 import { Button } from "../dist/components/Button.js";
 import { Card } from "../dist/components/Card.js";
+import { Checkbox } from "../dist/components/Checkbox.js";
 import { Cluster } from "../dist/components/Cluster.js";
 import { Divider } from "../dist/components/Divider.js";
+import { EmptyState } from "../dist/components/EmptyState.js";
 import { Field } from "../dist/components/Field.js";
 import { Grid } from "../dist/components/Grid.js";
 import { Input } from "../dist/components/Input.js";
 import { List, ListItem } from "../dist/components/List.js";
+import { Modal } from "../dist/components/Modal.js";
 import { Note } from "../dist/components/Note.js";
+import { NumberField } from "../dist/components/NumberField.js";
+import { Popover } from "../dist/components/Popover.js";
 import { Quote } from "../dist/components/Quote.js";
 import { Section } from "../dist/components/Section.js";
+import { SectionHeader } from "../dist/components/SectionHeader.js";
+import { SegmentedControl } from "../dist/components/SegmentedControl.js";
 import { SkipLink } from "../dist/components/SkipLink.js";
+import { Slider } from "../dist/components/Slider.js";
 import { Spinner } from "../dist/components/Spinner.js";
 import { Stack } from "../dist/components/Stack.js";
 import { Status } from "../dist/components/Status.js";
 import { Surface } from "../dist/components/Surface.js";
+import { Switch } from "../dist/components/Switch.js";
 import { Tag } from "../dist/components/Tag.js";
 import { Textarea } from "../dist/components/Textarea.js";
+import { Tooltip, TooltipProvider } from "../dist/components/Tooltip.js";
 import { VisuallyHidden } from "../dist/components/VisuallyHidden.js";
 
 function gallery(theme) {
+  const noop = () => {};
   return h(
     "div",
     { "data-theme": theme },
@@ -54,6 +65,10 @@ function gallery(theme) {
           h(Button, { variant: "outline" }, "Outline"),
           h(Button, { variant: "ghost" }, "Ghost"),
         ),
+        h(SectionHeader, {
+          title: "Controls",
+          description: "Portable interaction primitives.",
+        }),
         h(
           Grid,
           { cols: 2 },
@@ -66,9 +81,42 @@ function gallery(theme) {
           h(Input, { defaultValue: "Rabbithole" }),
         ),
         h(Textarea, { defaultValue: "Description" }),
+        h(Checkbox, { label: "Enabled", defaultChecked: true }),
+        h(Switch, {
+          label: "Listening",
+          checked: true,
+          onCheckedChange: noop,
+        }),
+        h(Slider, {
+          label: "Volume",
+          value: 50,
+          onValueChange: noop,
+        }),
+        h(NumberField, {
+          label: "Agents",
+          value: 2,
+          onValueChange: noop,
+        }),
+        h(SegmentedControl, {
+          label: "View",
+          value: "one",
+          options: [
+            { value: "one", label: "One" },
+            { value: "two", label: "Two" },
+          ],
+          onValueChange: noop,
+        }),
         h(Divider, null),
         h(List, null, h(ListItem, null, "One"), h(ListItem, null, "Two")),
-        h(Note, { tone: "warning", title: "Check" }, "Configuration"),
+        h(
+          Note,
+          { tone: "warning", title: "Check", onDismiss: noop },
+          "Configuration",
+        ),
+        h(EmptyState, {
+          title: "No sessions",
+          description: "Create one to begin.",
+        }),
         h(
           Quote,
           { attribution: "protocol.works" },
@@ -76,6 +124,21 @@ function gallery(theme) {
         ),
         h(Status, { tone: "success" }, "Ready"),
         h(Tag, { tone: "accent" }, "Shared"),
+        h(
+          TooltipProvider,
+          null,
+          h(
+            Tooltip,
+            { content: "Run task", shortcut: "⌘↵" },
+            h("button", null, "Run"),
+          ),
+        ),
+        h(Popover, { label: "Details", trigger: "Details" }, "Content"),
+        h(
+          Modal,
+          { open: false, onClose: noop, title: "Hidden modal" },
+          "Hidden",
+        ),
         h(Spinner, { label: "Loading components" }),
         h(VisuallyHidden, null, "Hidden context"),
         h(Surface, { variant: "dark" }, "Dark surface"),
@@ -92,6 +155,9 @@ for (const theme of ["light", "dark"]) {
     assert.match(markup, /Shared primitives/);
     assert.match(markup, /aria-describedby=/);
     assert.match(markup, /aria-live="polite"/);
+    assert.match(markup, /role="switch"/);
+    assert.match(markup, /role="radiogroup"/);
+    assert.match(markup, /type="checkbox"/);
     assert.match(markup, /pw-surface-dark/);
     assert.match(markup, /Loading components/);
   });
