@@ -13,8 +13,7 @@ roles, and domain components.
 
 ## Status
 
-`0.x` foundation. `@protocol-works/design-tokens` is published publicly; `@protocol-works/ui` is
-prepared independently under `packages/ui/`.
+`0.x` foundation. `@protocol-works/design-tokens` and `@protocol-works/ui` are published publicly.
 
 ## Install
 

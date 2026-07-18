@@ -42,8 +42,13 @@ There is intentionally no root JavaScript barrel.
 ### Actions and forms
 
 - `button` — primary, outline, and ghost actions across light, dark, accent, and signal surfaces
+- `checkbox`
 - `field` — accessible label, helper, required, and error wiring
 - `input`
+- `number-field`
+- `segmented-control`
+- `slider`
+- `switch`
 - `textarea`
 
 ### Layout and surfaces
@@ -51,15 +56,23 @@ There is intentionally no root JavaScript barrel.
 - `card`
 - `cluster`
 - `divider`
+- `empty-state`
 - `grid`
 - `section`
+- `section-header`
 - `stack`
 - `surface`
+
+### Overlays
+
+- `modal` — focus-trapped dialog with focus restoration and inert background handling
+- `popover`
+- `tooltip` — accessible Radix tooltip with optional shortcut presentation
 
 ### Content and feedback
 
 - `list`
-- `note`
+- `note` — informational, success, warning, and error notices with optional action or dismissal
 - `quote`
 - `skip-link`
 - `spinner`

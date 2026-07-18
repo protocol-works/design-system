@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
+import { Button } from "./Button.js";
 import { cn } from "../lib/cn.js";
 
 export type NoteTone = "info" | "success" | "warning" | "error";
@@ -6,9 +7,12 @@ export type NoteTone = "info" | "success" | "warning" | "error";
 export type NoteProps = {
   tone?: NoteTone;
   title?: ReactNode;
+  action?: ReactNode;
+  onDismiss?: () => void;
+  dismissLabel?: string;
   className?: string;
   children: ReactNode;
-};
+} & Omit<HTMLAttributes<HTMLElement>, "children" | "title">;
 
 const toneVariable: Record<NoteTone, string> = {
   info: "var(--pw-color-info)",
@@ -17,7 +21,17 @@ const toneVariable: Record<NoteTone, string> = {
   error: "var(--pw-color-error)",
 };
 
-export function Note({ tone = "info", title, className, children }: NoteProps) {
+export function Note({
+  tone = "info",
+  title,
+  action,
+  onDismiss,
+  dismissLabel = "Dismiss",
+  className,
+  children,
+  style,
+  ...rest
+}: NoteProps) {
   const color = toneVariable[tone];
   return (
     <aside
@@ -26,7 +40,9 @@ export function Note({ tone = "info", title, className, children }: NoteProps) {
       style={{
         borderLeftColor: color,
         background: `color-mix(in srgb, ${color} 6%, var(--pw-color-background))`,
+        ...style,
       }}
+      {...rest}
     >
       {title ? (
         <div
@@ -36,7 +52,20 @@ export function Note({ tone = "info", title, className, children }: NoteProps) {
           {title}
         </div>
       ) : null}
-      <div className="font-sans text-body">{children}</div>
+      <div className="flex items-start gap-3">
+        <div className="min-w-0 flex-1 font-sans text-body">{children}</div>
+        {action}
+        {onDismiss ? (
+          <Button
+            variant="ghost"
+            aria-label={dismissLabel}
+            onClick={onDismiss}
+            className="-my-2 px-3"
+          >
+            ×
+          </Button>
+        ) : null}
+      </div>
     </aside>
   );
 }
