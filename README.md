@@ -2,14 +2,19 @@
 
 Shared design foundations for [protocol]works products.
 
-The initial package, `@protocol-works/design-tokens`, is deliberately smaller than a component
-library. It owns the brand palette, canonical light and dark theme values, typography, bundled
-font dependencies, motion, geometry, and Tailwind CSS v4 aliases. Each product continues to own
-its application-specific semantic roles, component APIs, and runtime theme persistence.
+The repository publishes two layers:
+
+- `@protocol-works/design-tokens` owns the brand palette, canonical light and dark theme values,
+  typography, bundled fonts, motion, geometry, and Tailwind CSS v4 aliases.
+- `@protocol-works/ui` owns portable React primitives established across [protocol]works products.
+
+Products continue to own runtime theme persistence, framework adapters, product-specific semantic
+roles, and domain components.
 
 ## Status
 
-`0.x` foundation. Published publicly as `@protocol-works/design-tokens`.
+`0.x` foundation. `@protocol-works/design-tokens` is published publicly; `@protocol-works/ui` is
+prepared independently under `packages/ui/`.
 
 ## Install
 
@@ -50,6 +55,32 @@ preference.
 `border-rule`, `bg-accent-clay`, `font-sans`, `text-body`, `rounded-tight`, `duration-quick`,
 and `ease-edit`.
 
+## React UI
+
+Install the token and UI packages together:
+
+```bash
+npm install @protocol-works/design-tokens @protocol-works/ui
+```
+
+Register the compiled component sources after importing Tailwind and the token foundation:
+
+```css
+@import "tailwindcss";
+@import "@protocol-works/design-tokens";
+@import "@protocol-works/ui/tailwind.css";
+```
+
+Import components directly so consumers only load what they use:
+
+```tsx
+import { Button } from "@protocol-works/ui/button";
+import { Stack } from "@protocol-works/ui/stack";
+import { Heading } from "@protocol-works/ui/heading";
+```
+
+See [`packages/ui/README.md`](./packages/ui/README.md) for the complete component catalogue.
+
 ## Fonts
 
 DM Sans, DM Mono, and DM Serif Display are delivered through Fontsource packages and are bundled
@@ -66,4 +97,5 @@ MIT. See [`LICENSE`](./LICENSE).
 npm install
 npm run check
 npm pack --dry-run
+npm pack --dry-run --workspace @protocol-works/ui
 ```

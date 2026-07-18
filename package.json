@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "Shared [protocol]works brand, theme, typography, motion, and geometry tokens.",
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "style": "./index.css",
   "sideEffects": [
     "**/*.css"
@@ -25,8 +28,10 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node --test",
-    "check": "npm run format:check && npm test"
+    "test:tokens": "node --test test/*.test.mjs",
+    "test": "npm run test:tokens && npm test --workspace @protocol-works/ui",
+    "build": "npm run build --workspace @protocol-works/ui",
+    "check": "npm run format:check && npm test && npm run build"
   },
   "repository": {
     "type": "git",
@@ -46,7 +51,13 @@
     "@fontsource/dm-serif-display": "5.2.8"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "@types/react": "19.2.15",
+    "@types/react-dom": "19.2.3",
     "prettier": "3.8.3",
-    "tailwindcss": "4.2.2"
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "tailwindcss": "4.2.2",
+    "typescript": "5.9.3"
   }
 }
