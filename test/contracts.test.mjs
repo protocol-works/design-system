@@ -49,7 +49,9 @@ test("generates the public Tailwind utility vocabulary", async () => {
   const compiler = await compile(`${tailwindCss}\n@tailwind utilities;`);
   const output = compiler.build([
     "bg-background",
+    "text-brand-signal",
     "text-foreground-muted",
+    "text-signal",
     "border-rule",
     "bg-accent-clay",
     "font-sans",
@@ -68,7 +70,9 @@ test("generates the public Tailwind utility vocabulary", async () => {
 
   for (const className of [
     "bg-background",
+    "text-brand-signal",
     "text-foreground-muted",
+    "text-signal",
     "border-rule",
     "bg-accent-clay",
     "font-sans",
@@ -89,4 +93,17 @@ test("generates the public Tailwind utility vocabulary", async () => {
       new RegExp(`\\.${className.replaceAll("-", "\\-")}\\s*\\{`),
     );
   }
+
+  assert.match(
+    output,
+    /\.text-signal\s*\{[^}]*font-size:\s*var\(--pw-text-signal\)/,
+  );
+  assert.doesNotMatch(
+    output,
+    /\.text-signal\s*\{[^}]*color:\s*var\(--pw-color-signal\)/,
+  );
+  assert.match(
+    output,
+    /\.text-brand-signal\s*\{[^}]*color:\s*var\(--pw-color-signal\)/,
+  );
 });
