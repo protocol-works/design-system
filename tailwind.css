@@ -6,7 +6,7 @@
   --color-foreground-subtle: var(--pw-color-foreground-subtle);
   --color-rule: var(--pw-color-rule);
   --color-accent: var(--pw-color-accent);
-  --color-signal: var(--pw-color-signal);
+  --color-brand-signal: var(--pw-color-signal);
   --color-state-success: var(--pw-color-success);
   --color-state-warning: var(--pw-color-warning);
   --color-state-error: var(--pw-color-error);
