@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test, { afterEach } from "node:test";
 import { JSDOM } from "jsdom";
-import { createElement as h, createRef } from "react";
+import { createElement as h, createRef, useState } from "react";
 
 const dom = new JSDOM("<!doctype html><html><body></body></html>", {
   url: "http://localhost",
@@ -214,4 +214,42 @@ test("Modal focuses the requested control and blocks dismissal while busy", asyn
   );
   await user.keyboard("{Escape}");
   assert.equal(closeCount, 0);
+});
+
+test("controlled Modal restores focus to its external opener", async () => {
+  const user = userEvent.setup({ document });
+
+  function ModalHarness() {
+    const [open, setOpen] = useState(false);
+    return h(
+      "div",
+      null,
+      h(
+        "button",
+        { type: "button", onClick: () => setOpen(true) },
+        "Open modal",
+      ),
+      h(
+        Modal,
+        {
+          open,
+          onClose: () => setOpen(false),
+          title: "Save holon",
+        },
+        h("input", { "aria-label": "File name" }),
+      ),
+    );
+  }
+
+  render(h(ModalHarness));
+
+  const opener = screen.getByRole("button", { name: "Open modal" });
+  await user.click(opener);
+  assert.ok(await screen.findByRole("dialog", { name: "Save holon" }));
+
+  await user.keyboard("{Escape}");
+  await waitFor(() => {
+    assert.equal(screen.queryByRole("dialog", { name: "Save holon" }), null);
+  });
+  assert.equal(document.activeElement, opener);
 });

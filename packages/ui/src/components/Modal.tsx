@@ -1,5 +1,5 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import type { ReactNode, RefObject } from "react";
+import { useRef, type ReactNode, type RefObject } from "react";
 import { IconButton } from "./IconButton.js";
 import { Heading } from "./typography/Heading.js";
 import { cn } from "../lib/cn.js";
@@ -48,6 +48,8 @@ export function Modal({
   bodyClassName,
   footerClassName,
 }: ModalProps) {
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
   return (
     <DialogPrimitive.Root
       open={open}
@@ -72,9 +74,20 @@ export function Modal({
             if (!closeOnBackdrop || busy) event.preventDefault();
           }}
           onOpenAutoFocus={(event) => {
+            returnFocusRef.current =
+              document.activeElement instanceof HTMLElement
+                ? document.activeElement
+                : null;
             if (!initialFocusRef?.current) return;
             event.preventDefault();
             initialFocusRef.current.focus();
+          }}
+          onCloseAutoFocus={(event) => {
+            const returnTarget = returnFocusRef.current;
+            returnFocusRef.current = null;
+            if (!returnTarget?.isConnected) return;
+            event.preventDefault();
+            returnTarget.focus();
           }}
           className={cn(
             "fixed top-1/2 left-1/2 flex max-h-[85vh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-tight border border-rule bg-background text-foreground shadow-overlay outline-none",

@@ -1,6 +1,6 @@
 {
   "name": "@protocol-works/ui",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Portable React primitives for [protocol]works products.",
   "type": "module",
   "sideEffects": [
