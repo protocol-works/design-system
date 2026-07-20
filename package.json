@@ -1,6 +1,6 @@
 {
   "name": "@protocol-works/design-tokens",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Shared [protocol]works brand, theme, typography, motion, and geometry tokens.",
   "type": "module",
   "workspaces": [
