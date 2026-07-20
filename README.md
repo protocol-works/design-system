@@ -52,8 +52,9 @@ preference.
   and sizing.
 
 `tailwind.css` exposes utilities such as `bg-background`, `text-foreground-muted`,
-`border-rule`, `bg-accent-clay`, `font-sans`, `text-body`, `text-signal`, `rounded-tight`,
-`duration-quick`, `ease-edit`, and `size-control-compact`. `text-signal` is the compact
+`border-rule`, `bg-accent-clay`, `font-sans`, `text-body`, `text-signal`,
+`rounded-tight`, `duration-quick`, `ease-edit`, `ease-reveal`, and
+`size-control-compact`. `text-signal` is the compact
 typography role; use `text-brand-signal` when the semantic gold signal color is intended.
 
 ## React UI

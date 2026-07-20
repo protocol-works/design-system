@@ -75,6 +75,7 @@
 
   /* Motion */
   --ease-edit: var(--pw-ease-edit);
+  --ease-reveal: var(--pw-ease-reveal);
   --ease-cut: var(--pw-ease-cut);
   --transition-duration-quick: var(--pw-duration-quick);
   --transition-duration-medium: var(--pw-duration-medium);
