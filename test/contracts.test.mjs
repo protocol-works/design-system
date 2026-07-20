@@ -45,6 +45,13 @@ test("keeps light and dark themes explicit", () => {
   assert.match(tokensCss, /--pw-color-accent:\s*#c06a6a/);
 });
 
+test("defines the semantic reveal motion curve", () => {
+  assert.match(
+    tokensCss,
+    /--pw-ease-reveal:\s*cubic-bezier\(0\.16, 1, 0\.3, 1\)/,
+  );
+});
+
 test("generates the public Tailwind utility vocabulary", async () => {
   const compiler = await compile(`${tailwindCss}\n@tailwind utilities;`);
   const output = compiler.build([
@@ -61,6 +68,7 @@ test("generates the public Tailwind utility vocabulary", async () => {
     "border-hairline",
     "duration-quick",
     "ease-edit",
+    "ease-reveal",
     "size-hit-target",
     "size-control-compact",
     "size-control-default",
@@ -82,6 +90,7 @@ test("generates the public Tailwind utility vocabulary", async () => {
     "border-hairline",
     "duration-quick",
     "ease-edit",
+    "ease-reveal",
     "size-hit-target",
     "size-control-compact",
     "size-control-default",

@@ -55,6 +55,7 @@
 
   /* Motion */
   --pw-ease-edit: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --pw-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
   --pw-ease-cut: linear;
   --pw-duration-quick: 150ms;
   --pw-duration-medium: 280ms;
