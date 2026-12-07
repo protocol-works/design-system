@@ -43,6 +43,7 @@ import { Tag } from "../dist/components/Tag.js";
 import { Textarea } from "../dist/components/Textarea.js";
 import { Tooltip, TooltipProvider } from "../dist/components/Tooltip.js";
 import { VisuallyHidden } from "../dist/components/VisuallyHidden.js";
+import { Wordmark } from "../dist/components/Wordmark.js";
 
 function gallery(theme) {
   const noop = () => {};
@@ -179,6 +180,7 @@ function gallery(theme) {
         ),
         h(Spinner, { label: "Loading components" }),
         h(VisuallyHidden, null, "Hidden context"),
+        h(Wordmark, { variant: "primary", size: 20 }),
         h(Surface, { variant: "dark" }, "Dark surface"),
       ),
     ),
@@ -198,5 +200,24 @@ for (const theme of ["light", "dark"]) {
     assert.match(markup, /type="checkbox"/);
     assert.match(markup, /pw-surface-dark/);
     assert.match(markup, /Loading components/);
+    assert.match(markup, /protocol/);
   });
 }
+
+test("server-renders Wordmark variants and surface overrides", () => {
+  const primary = renderToStaticMarkup(h(Wordmark, null));
+  const compact = renderToStaticMarkup(
+    h(Wordmark, { variant: "compact", surface: "dark", size: 24 }),
+  );
+  const mark = renderToStaticMarkup(
+    h(Wordmark, { variant: "mark", surface: "accent" }),
+  );
+
+  assert.match(primary, /\[.*protocol.*\].*works/);
+  assert.match(primary, /--pw-color-accent/);
+  assert.match(compact, /\[.*p.*\].*works/);
+  assert.match(compact, /--pw-surface-dark-accent/);
+  assert.match(compact, /font-size:24px/);
+  assert.match(mark, /\[.*p.*\].*w/);
+  assert.match(mark, /--pw-surface-accent-accent/);
+});

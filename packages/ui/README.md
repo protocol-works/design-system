@@ -103,6 +103,7 @@ import {
 - `status`
 - `tag`
 - `visually-hidden`
+- `wordmark` — `[protocol]works` brand lockup (`primary`, `compact`, `mark`) across surfaces
 
 ### Typography
 

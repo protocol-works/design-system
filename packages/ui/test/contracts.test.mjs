@@ -46,6 +46,7 @@ const componentSubpaths = [
   "textarea",
   "tooltip",
   "visually-hidden",
+  "wordmark",
 ];
 
 async function sourceFiles(directory) {
