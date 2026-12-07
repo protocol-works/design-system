@@ -1,6 +1,6 @@
 {
   "name": "@protocol-works/ui",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Portable React primitives for [protocol]works products.",
   "type": "module",
   "sideEffects": [
@@ -160,6 +160,10 @@
     "./visually-hidden": {
       "types": "./dist/components/VisuallyHidden.d.ts",
       "import": "./dist/components/VisuallyHidden.js"
+    },
+    "./wordmark": {
+      "types": "./dist/components/Wordmark.d.ts",
+      "import": "./dist/components/Wordmark.js"
     },
     "./tailwind.css": "./tailwind.css",
     "./package.json": "./package.json"

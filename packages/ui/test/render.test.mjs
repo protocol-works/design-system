@@ -43,6 +43,7 @@ import { Tag } from "../dist/components/Tag.js";
 import { Textarea } from "../dist/components/Textarea.js";
 import { Tooltip, TooltipProvider } from "../dist/components/Tooltip.js";
 import { VisuallyHidden } from "../dist/components/VisuallyHidden.js";
+import { Wordmark } from "../dist/components/Wordmark.js";
 
 function gallery(theme) {
   const noop = () => {};
@@ -179,6 +180,7 @@ function gallery(theme) {
         ),
         h(Spinner, { label: "Loading components" }),
         h(VisuallyHidden, null, "Hidden context"),
+        h(Wordmark, { variant: "primary", size: 20 }),
         h(Surface, { variant: "dark" }, "Dark surface"),
       ),
     ),
@@ -198,5 +200,51 @@ for (const theme of ["light", "dark"]) {
     assert.match(markup, /type="checkbox"/);
     assert.match(markup, /pw-surface-dark/);
     assert.match(markup, /Loading components/);
+    assert.match(markup, /protocol/);
   });
 }
+
+test("server-renders Wordmark variants, surfaces, and span passthrough", () => {
+  const primary = renderToStaticMarkup(h(Wordmark, null));
+  const compact = renderToStaticMarkup(
+    h(Wordmark, {
+      variant: "compact",
+      surface: "dark",
+      size: 24,
+      "aria-label": "[protocol]works",
+      style: { "--wordmark-bracket-color": "var(--pw-color-accent)" },
+    }),
+  );
+  const mark = renderToStaticMarkup(
+    h(Wordmark, {
+      variant: "mark",
+      surface: "accent",
+      serifVar: "--custom-serif",
+      sansVar: "--custom-sans",
+    }),
+  );
+  const signal = renderToStaticMarkup(
+    h(Wordmark, { variant: "primary", surface: "signal", "aria-hidden": true }),
+  );
+
+  assert.match(primary, /\[.*protocol.*\].*works/);
+  assert.match(primary, /--pw-color-accent/);
+  assert.doesNotMatch(primary, /font-size:/);
+
+  assert.match(compact, /\[.*p.*\].*works/);
+  assert.match(compact, /--pw-surface-dark-accent/);
+  assert.match(compact, /--pw-surface-dark-foreground/);
+  assert.match(compact, /font-size:24px/);
+  assert.match(compact, /aria-label="\[protocol\]works"/);
+  assert.match(compact, /--wordmark-bracket-color:var\(--pw-color-accent\)/);
+
+  assert.match(mark, /\[.*p.*\].*w/);
+  assert.match(mark, /--pw-surface-accent-accent/);
+  assert.match(mark, /--pw-surface-accent-foreground/);
+  assert.match(mark, /font-family:var\(--custom-serif\)/);
+  assert.match(mark, /font-family:var\(--custom-sans\)/);
+
+  assert.match(signal, /--pw-surface-signal-accent/);
+  assert.match(signal, /--pw-surface-signal-foreground/);
+  assert.match(signal, /aria-hidden="true"/);
+});
