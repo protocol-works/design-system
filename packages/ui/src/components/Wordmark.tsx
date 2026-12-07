@@ -1,3 +1,4 @@
+import type { HTMLAttributes } from "react";
 import type { Surface } from "../lib/surface.js";
 
 export type WordmarkVariant = "primary" | "compact" | "mark";
@@ -5,14 +6,13 @@ export type WordmarkVariant = "primary" | "compact" | "mark";
 export type WordmarkProps = {
   variant?: WordmarkVariant;
   surface?: Surface;
-  serifVar?: string;
-  sansVar?: string;
+  serifVar?: `--${string}`;
+  sansVar?: `--${string}`;
   /** Explicit font-size in px. Omit to inherit the parent's font-size,
    *  which lets a wrapping element drive the size with `clamp()`, `em`,
    *  or container-query units for fluid responsive scaling. */
   size?: number;
-  className?: string;
-};
+} & Omit<HTMLAttributes<HTMLSpanElement>, "children">;
 
 const variantContent: Record<
   WordmarkVariant,
@@ -54,6 +54,8 @@ export function Wordmark({
   sansVar = "--pw-font-sans",
   size,
   className,
+  style,
+  ...rest
 }: WordmarkProps) {
   const { open, serif, close, tail } = variantContent[variant];
   const { bracket, text } = surfaceFallback[surface];
@@ -68,7 +70,9 @@ export function Wordmark({
         fontSize: size,
         lineHeight: 1,
         color: text,
+        ...style,
       }}
+      {...rest}
     >
       <span
         style={{
